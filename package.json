@@ -1,0 +1,48 @@
+{
+  "name": "strapi-cherry-pick",
+  "version": "0.1.0",
+  "description": "Pick single Strapi 5 entries, see what changed, and push them from staging to production. With undo.",
+  "type": "module",
+  "bin": {
+    "strapi-cherry-pick": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "public",
+    "demo"
+  ],
+  "scripts": {
+    "start": "node bin/cli.js",
+    "demo": "node bin/cli.js --demo",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "strapi",
+    "strapi5",
+    "content",
+    "staging",
+    "production",
+    "diff",
+    "sync",
+    "headless-cms"
+  ],
+  "license": "MIT",
+  "author": "Nguyen Van Duy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Duynguyen0897/strapi-cherry-pick.git"
+  },
+  "bugs": "https://github.com/Duynguyen0897/strapi-cherry-pick/issues",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}
