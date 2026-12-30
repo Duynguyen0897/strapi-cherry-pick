@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Strapi cherry-pick</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Strapi cherry-pick</h1>
+        <p class="soft" id="subtitle">Push single entries, not the whole database.</p>
+      </header>
+      <div id="message" role="status" hidden></div>
+      <section class="panel" id="connect">
+        <form id="connect-form">
+          <div class="pair">
+            <div>
+              <h2>Copy from</h2>
+              <label
+                >Server URL<input
+                  id="source-url"
+                  type="url"
+                  required
+                  placeholder="https://staging.example.com" /></label
+              ><label
+                >API token<input id="source-token" type="password" autocomplete="off"
+              /></label>
+            </div>
+            <div>
+              <h2>Copy to</h2>
+              <label
+                >Server URL<input
+                  id="target-url"
+                  type="url"
+                  required
+                  placeholder="https://www.example.com" /></label
+              ><label
+                >API token<input id="target-token" type="password" autocomplete="off"
+              /></label>
+            </div>
+          </div>
+          <button class="main">Connect</button>
+          <p class="soft hint">Tokens stay in memory on this computer. They are not saved.</p>
+        </form>
+      </section>
+      <div id="workspace" hidden>
+        <div class="route">
+          <span class="key" id="source-name"></span><span aria-label="to">&rarr;</span
+          ><b class="key" id="target-name"></b><button id="change-servers">Change servers</button>
+        </div>
+        <section class="panel">
+          <div class="tools">
+            <label>Content type<select id="type"></select></label
+            ><label>Match entries by<select id="key"></select></label
+            ><button id="refresh">Compare again</button>
+          </div>
+          <div id="notes"></div>
+          <p class="soft" id="summary"></p>
+          <div id="rows"></div>
+        </section>
+        <section class="panel">
+          <h2>Pushes you can undo</h2>
+          <div id="history"></div>
+        </section>
+      </div>
+    </main>
+    <div class="bar" id="selection-bar" hidden>
+      <div>
+        <span id="selection-count"></span><button class="main" id="push">Review and push</button>
+      </div>
+    </div>
+    <dialog id="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <ul id="dialog-items"></ul>
+      <div class="acts">
+        <button id="dialog-cancel">Cancel</button><button class="main" id="dialog-confirm"></button>
+      </div>
+    </dialog>
+    <script type="application/json" id="boot">
+      "__BOOT__"
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
